@@ -8,6 +8,7 @@ import { KpiCards } from "@/components/kpi-cards"
 import { DashboardCharts } from "@/components/dashboard-charts"
 import { QuickActions } from "@/components/quick-actions"
 import { RecentCosts } from "@/components/recent-costs"
+import { CostManagement } from "@/components/cost-management"
 import { cn } from "@/lib/utils"
 
 const titles: Record<string, string> = {
@@ -74,6 +75,8 @@ export function AppShell() {
               <QuickActions />
               <RecentCosts />
             </>
+          ) : active === "costs" ? (
+            <CostManagement />
           ) : (
             <Placeholder title={titles[active]} />
           )}

@@ -98,6 +98,78 @@ export const recentCosts: CostEntry[] = [
   },
 ]
 
+/* ---- จัดการต้นทุน / ร้านค้า ---- */
+
+export type PurchaseItem = {
+  id: string
+  name: string
+  unitPrice: number
+  quantity: number
+}
+
+export type SupplierGroup = {
+  id: string
+  date: string
+  supplier: string
+  note: string
+  items: PurchaseItem[]
+}
+
+export function itemTotal(item: Pick<PurchaseItem, "unitPrice" | "quantity">) {
+  return item.unitPrice * item.quantity
+}
+
+export function groupTotal(group: SupplierGroup) {
+  return group.items.reduce((sum, it) => sum + itemTotal(it), 0)
+}
+
+export const supplierGroups: SupplierGroup[] = [
+  {
+    id: "SG-0812",
+    date: "2026-08-22",
+    supplier: "แม็คโคร สาขาลาดพร้าว",
+    note: "วัตถุดิบอาหารสดประจำสัปดาห์",
+    items: [
+      { id: "IT-1", name: "เนื้อหมูสด", unitPrice: 145, quantity: 40 },
+      { id: "IT-2", name: "ไก่สดชำแหละ", unitPrice: 88, quantity: 35 },
+      { id: "IT-3", name: "น้ำมันพืชปาล์ม 1 ลิตร", unitPrice: 52, quantity: 60 },
+      { id: "IT-4", name: "ไข่ไก่เบอร์ 2 (แผง 30 ฟอง)", unitPrice: 118, quantity: 24 },
+    ],
+  },
+  {
+    id: "SG-0809",
+    date: "2026-08-20",
+    supplier: "ตลาดสดไท ปากคลองตลาด",
+    note: "ผักและของสดตลาดเช้า",
+    items: [
+      { id: "IT-5", name: "ผักคะน้า", unitPrice: 35, quantity: 25 },
+      { id: "IT-6", name: "พริกขี้หนูสวน", unitPrice: 120, quantity: 8 },
+      { id: "IT-7", name: "หอมแดง", unitPrice: 65, quantity: 15 },
+    ],
+  },
+  {
+    id: "SG-0805",
+    date: "2026-08-18",
+    supplier: "บจก. ไทยแพ็คเกจจิ้ง",
+    note: "บรรจุภัณฑ์และกล่องใส่อาหาร",
+    items: [
+      { id: "IT-8", name: "กล่องกระดาษใส่อาหาร (แพ็ค 50)", unitPrice: 95, quantity: 40 },
+      { id: "IT-9", name: "ถุงพลาสติกหูหิ้ว (กก.)", unitPrice: 68, quantity: 30 },
+      { id: "IT-10", name: "ช้อนส้อมพลาสติก (แพ็ค 100)", unitPrice: 45, quantity: 20 },
+    ],
+  },
+  {
+    id: "SG-0801",
+    date: "2026-08-15",
+    supplier: "หจก. รุ่งเรืองพาณิชย์",
+    note: "ของแห้งและเครื่องปรุง",
+    items: [
+      { id: "IT-11", name: "ข้าวสารหอมมะลิ (ถุง 5 กก.)", unitPrice: 165, quantity: 30 },
+      { id: "IT-12", name: "น้ำปลา (ขวด 700 มล.)", unitPrice: 42, quantity: 48 },
+    ],
+  },
+]
+
 export const periods = [
   "สิงหาคม 2569",
   "กรกฎาคม 2569",
